@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebula Digital — Cosmic Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070914;
+      --bg-soft: #0e1226;
+      --surface: #151a36;
+      --surface-hover: #1d2347;
+      --surface-glass: rgba(21, 26, 54, 0.65);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --muted-dark: #64748b;
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.4);
+      --accent: #ec4899;
+      --accent-glow: rgba(236, 72, 153, 0.35);
+      --cyan: #06b6d4;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(139, 92, 246, 0.3);
+      --radius-sm: 0.5rem;
+      --radius: 0.875rem;
+      --radius-lg: 1.5rem;
+      --shadow-sm: 0 4px 14px -4px rgba(0,0,0,0.3);
+      --shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 35px rgba(139, 92, 246, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(236, 72, 153, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      border-color: var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #a78bfa;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.15));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      box-shadow: inset 0 0 12px rgba(139, 92, 246, 0.2);
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 20, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .logo-spark {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-auth .signin-link {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-auth .signin-link:hover {
+      color: #fff;
+    }
+
+    /* Sections Shared */
+    section {
+      padding: clamp(3.5rem, 7vw, 6rem) 0;
+      position: relative;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin: 0 auto 3.5rem auto;
+      text-align: center;
+    }
+
+    .section-head p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding-top: clamp(4rem, 8vw, 7rem);
+      padding-bottom: clamp(4rem, 8vw, 6rem);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #ffffff 40%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--muted-dark);
+      font-size: 0.875rem;
+    }
+
+    .trust-avatars {
+      display: flex;
+    }
+
+    .trust-avatars img {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+      margin-left: -8px;
+    }
+
+    .trust-avatars img:first-child {
+      margin-left: 0;
+    }
+
+    /* Hero Visual Mockup */
+    .hero-visual {
+      position: relative;
+    }
+
+    .visual-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-glow), var(--shadow);
+      position: relative;
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .visual-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .code-box {
+      background: rgba(7, 9, 20, 0.7);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #a78bfa;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .code-line { display: block; margin-bottom: 0.3rem; }
+    .code-hl { color: var(--accent); }
+    .code-cyan { color: var(--cyan); }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .tele-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .tele-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tele-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border-glow);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Stats Bar */
+    .stats-section {
+      padding: 2.5rem 0;
+      background: rgba(14, 18, 38, 0.5);
+      border-y: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card h3 {
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Work / Portfolio Grid */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .work-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(236, 72, 153, 0.4);
+      box-shadow: 0 16px 40px -10px rgba(236, 72, 153, 0.25);
+    }
+
+    .work-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .work-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .work-card:hover .work-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .work-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(7, 9, 20, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .work-info {
+      padding: 1.75rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-info h3 {
+      color: #fff;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-info p {
+      font-size: 0.925rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .work-outcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #34d399;
+    }
+
+    /* Process Section */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .process-card {
+      background: rgba(14, 18, 38, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .process-step {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .process-card h3 {
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    /* About Section */
+    .about-box {
+      background: linear-gradient(135deg, rgba(21, 26, 54, 0.8), rgba(14, 18, 38, 0.9));
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .about-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .about-item-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* Testimonials */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .testi-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testi-quote {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin-bottom: 1.75rem;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .testi-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .testi-name {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .testi-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* CTA Band */
+    .cta-band {
+      margin: 4rem 0 2rem 0;
+      padding: 4.5rem 2rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(124, 58, 237, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent 60%);
+    }
+
+    .cta-band .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-band h2 {
+      color: #ffffff;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-band .btn-cta {
+      background: #ffffff;
+      color: #0e1226;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 1rem 2.25rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-band .btn-cta:hover {
+      background: #f8fafc;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .contact-details {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-card-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface-glass);
+      padding: 1.1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .contact-form {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 9, 20, 0.7);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Footer */
+    footer {
+      background: #04050b;
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem 0;
+      margin-top: 3rem;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .foot-brand p {
+      margin-top: 1rem;
+      max-width: 300px;
+      font-size: 0.9rem;
+    }
+
+    .foot-col h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .foot-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .foot-col ul a {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .foot-col ul a:hover {
+      color: #fff;
+    }
+
+    .foot-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted-dark);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-grid, .about-box, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .foot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+      .nav-links {
+        display: none; /* Hide default nav on small screens for simple clean look */
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .hero-visual {
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header nav a {
+        font-size: 0.8rem;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .foot-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .foot-brand p {
+        margin: 1rem auto;
+      }
+      .foot-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      .floating-badge {
+        display: none;
+      }
+    }
+  </style>
+<style id="__mintsite_fix__">
+/* ── mintsite auto-fix: prevent overlapping + force responsiveness ── */
+*, *::before, *::after { box-sizing:border-box; }
+html, body { max-width:100% !important; overflow-x:hidden !important; margin:0 !important; padding-left:0 !important; padding-right:0 !important; }
+body { position:relative; }
+h1, h2, h3, h4, p, a, span, button, label { overflow-wrap:break-word !important; word-break:break-word; max-width:100%; }
+img, svg, video, iframe { max-width:100% !important; height:auto; display:block; }
+
+/* ── Defensive default-styles override — kicks in when the AI (especially
+   Groq's llama-3.3-70b) skips styling links and buttons. Keeps every site
+   looking polished even when the AI's CSS is thin. ── */
+
+/* Links: no default blue/underline anywhere. The AI almost never overrides
+   this for footer/secondary links, so it leaks browser defaults. */
+a { color:inherit !important; text-decoration:none !important; }
+a:hover { text-decoration:none; }
+
+/* Footer column links: ensure they're light-on-dark, no underline, soft hover. */
+footer a, [class*="footer"] a { color:rgba(255,255,255,.78) !important; transition:color .15s; }
+footer a:hover, [class*="footer"] a:hover { color:#fff !important; }
+
+/* Footer headings (column titles like "Browse" "Account" "Follow"): uppercase
+   eyebrow style so they don't look like raw h4s. */
+footer h3, footer h4, footer h5, [class*="footer"] h3, [class*="footer"] h4 {
+  font-size:.78rem !important; letter-spacing:.08em !important; text-transform:uppercase !important;
+  color:rgba(255,255,255,.55) !important; font-weight:600 !important; margin-bottom:1rem !important;
+}
+/* Footer list items: no bullet, tight spacing. */
+footer ul, [class*="footer"] ul { list-style:none !important; padding-left:0 !important; margin:0 !important; }
+footer ul li, [class*="footer"] ul li { padding:.3rem 0 !important; }
+
+/* Buttons: never the chrome-default look. Round + cursor + smooth transition.
+   Specific .add-to-cart styling lives below this. */
+button:not(.cart-icon):not(.__ms-hamburger):not(.__ms-x):not(.__ms-cart-checkout) {
+  cursor:pointer; border-radius:.5rem; font-family:inherit; transition:transform .15s, box-shadow .15s, background .15s;
+}
+
+/* .add-to-cart — primary CTA on product cards. AI usually forgets the
+   gradient + padding even when we ask for it. Force a baseline. */
+.add-to-cart, [data-add-to-cart] {
+  display:inline-flex !important; align-items:center !important; gap:.4rem !important;
+  padding:.6rem 1.1rem !important;
+  border-radius:.55rem !important;
+  background:linear-gradient(135deg, var(--primary, #1d4ed8), color-mix(in srgb, var(--primary, #1d4ed8) 72%, #000)) !important;
+  color:#fff !important; font-weight:600 !important; font-size:.88rem !important;
+  border:0 !important; cursor:pointer !important;
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.25) !important;
+  transition:transform .15s, box-shadow .15s, filter .15s !important;
+}
+.add-to-cart:hover, [data-add-to-cart]:hover {
+  transform:translateY(-1px) !important; filter:brightness(1.08) !important;
+  box-shadow:0 10px 26px -6px rgba(0,0,0,.35) !important;
+}
+
+/* Product price tag — bold, accent color (not raw body text). */
+.price, .product-card .price, [class*="price-row"] .price {
+  font-size:1.1rem !important; font-weight:700 !important;
+  color:var(--primary, #1d4ed8) !important;
+}
+
+/* ── Form fields — the AI very often leaves inputs/textareas browser-default
+   (no border radius, labels inline). Give every form a clean baseline so
+   contact / sign-in / sign-up forms always look intentional. ── */
+form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+form textarea, form select {
+  display:block !important; width:100% !important; box-sizing:border-box !important;
+  padding:.7rem .9rem !important; margin-top:.35rem !important;
+  border:1px solid rgba(15,23,42,.16) !important; border-radius:.6rem !important;
+  background:#fff !important; color:#0f172a !important;
+  font-size:.95rem !important; font-family:inherit !important; line-height:1.4 !important;
+  transition:border-color .15s, box-shadow .15s !important;
+}
+form input::placeholder, form textarea::placeholder { color:#94a3b8 !important; }
+form input:focus, form textarea:focus, form select:focus {
+  outline:none !important; border-color:var(--primary,#6366f1) !important;
+  box-shadow:0 0 0 3px rgba(99,102,241,.18) !important;
+}
+form textarea { min-height:120px !important; resize:vertical !important; }
+form label {
+  display:block !important; margin-top:.9rem !important; margin-bottom:.1rem !important;
+  font-size:.85rem !important; font-weight:600 !important; color:#334155 !important;
+}
+/* Submit buttons inside forms get the primary look if the AI under-styled them. */
+form button[type="submit"], form .btn-primary {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:.4rem !important; margin-top:1.1rem !important;
+  padding:.75rem 1.4rem !important; border:0 !important; border-radius:.6rem !important;
+  background:linear-gradient(135deg, var(--primary,#1d4ed8), color-mix(in srgb, var(--primary,#1d4ed8) 72%, #000)) !important;
+  color:#fff !important; font-weight:600 !important; font-size:.95rem !important; cursor:pointer !important;
+}
+
+/* Generic primary/ghost buttons + nav links the AI may have under-styled. */
+.btn-primary, [class*="btn-primary"] {
+  background:linear-gradient(135deg, var(--primary, #1d4ed8), color-mix(in srgb, var(--primary, #1d4ed8) 72%, #000)) !important;
+  color:#fff !important; padding:.7rem 1.4rem !important;
+  border-radius:.6rem !important; border:0 !important; font-weight:600 !important;
+}
+
+/* Lists rendered by the AI in the body should not be bullet-defaulted blue. */
+main ul:not([role]):not([class]), main ol:not([role]):not([class]) {
+  list-style:none !important; padding-left:0 !important;
+}
+.blob, [class*="blob"], [class*="gradient-orb"], [class*="bg-blur"] {
+  position:fixed !important; z-index:0 !important; opacity:.15 !important;
+  pointer-events:none !important; max-width:500px !important; max-height:500px !important;
+}
+section, main, .hero, [id="home"], [id="features"], [id="pricing"],
+[id="testimonials"], [id="faq"], [id="contact"], [id="about"],
+[id="cta"], [id="how-it-works"], article, .container {
+  position:relative; z-index:1; max-width:100%;
+}
+header, nav.nav, .navbar, [class*="header"], [class*="navbar"] {
+  position:sticky !important; top:0 !important; z-index:50 !important;
+  background:rgba(255,255,255,.92) !important; backdrop-filter:blur(12px) !important;
+  -webkit-backdrop-filter:blur(12px) !important;
+}
+.hero-card, [class*="hero-card"], [class*="hero-image"], [class*="hero-visual"] {
+  max-width:100% !important; overflow:hidden;
+}
+[class*="grid"] { max-width:100%; }
+
+/* ── Bulletproof card grids: never collapse so narrow that text wraps one
+   letter per line. auto-fit + minmax keeps each card >=240px and wraps to
+   fewer columns instead of squishing. Overrides brittle repeat(3,1fr). ── */
+.product-grid, [class*="product-grid"], .grid-2, .grid-3, .grid-4,
+[class*="grid-2"], [class*="grid-3"], [class*="grid-4"] {
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+  gap:1.5rem !important; align-items:stretch !important;
+}
+/* If a grid lands on a SECTION's container by mistake, force heading, intro AND
+   the card grid to span the full row so cards lay out properly. Scoped to
+   sections only — footers use .container too and must keep their columns. */
+section > h1, section > h2, section > h3, section > p, section > .product-grid,
+section .container > h1, section .container > h2, section .container > h3,
+section .container > p, section .container > .product-grid {
+  grid-column:1 / -1 !important;
+}
+/* Price + Add to Cart never break to one-letter-per-line. */
+.price, .add-to-cart, [data-add-to-cart] { white-space:nowrap !important; }
+
+/* Keep section padding sane — huge AI padding (6-8rem) leaves big empty gaps
+   between components. Hero keeps its own padding. */
+section:not(.hero):not([class*="hero"]):not([id="home"]):not([id="hero"]) {
+  padding-top:clamp(2.5rem, 5vw, 4rem) !important;
+  padding-bottom:clamp(2.5rem, 5vw, 4rem) !important;
+}
+
+/* Non-home page headers reuse .hero (a 2-column flex) → their heading/text
+   children squish into a narrow column. Let them wrap + span full row. */
+.hero > .container, .hero-content, .hero .container { flex-wrap:wrap; }
+.hero > .container > h1, .hero > .container > h2, .hero > .container > h3,
+.hero > .container > p, .hero > .container > span, .hero > .container > .eyebrow,
+.hero > .container > .btn, .hero > .container > .ctas, .hero > .container > a {
+  flex-basis:100% !important; max-width:100% !important;
+}
+/* CTA-band button stays readable (white pill + brand-colour text). */
+.cta-band .btn, .cta-band a.btn, .cta-band button,
+.cta-section .btn, .cta-section a.btn {
+  background:#fff !important; color:var(--primary, #1d4ed8) !important; border-color:#fff !important;
+}
+
+/* Auth cards: tighter margin, sensible heading size (the AI's big clamp wraps
+   "Create Your account" one word per line), and no tall forced min-height. */
+.auth-card, [class*="auth-card"] { margin:1.5rem auto !important; }
+.auth-card h1, .auth-card h2, [class*="auth-card"] h1, [class*="auth-card"] h2 {
+  font-size:clamp(1.4rem, 3.5vw, 2rem) !important; line-height:1.2 !important;
+}
+[id="signin"], [id="signup"], [id="login"],
+[data-page="signin"], [data-page="signup"] { min-height:auto !important; }
+footer, [class*="footer"] { position:relative !important; z-index:1; max-width:100%; }
+
+/* ── TABLET (≤768px): grids→1col, hero stacks, slightly smaller type ── */
+@media(max-width:768px) {
+  .container, [class*="container"] { padding-left:1rem !important; padding-right:1rem !important; }
+  .hero, [class*="hero-grid"], [id="home"] > div, [id="home"] > .container > div {
+    display:flex !important; flex-direction:column !important; gap:1.5rem !important;
+  }
+  .hero-card, [class*="hero-card"], [class*="hero-image"], [class*="hero-visual"] {
+    max-width:100% !important; margin:0 auto !important; width:100% !important;
+  }
+  [class*="grid-3"], [class*="grid-4"], .grid-3, .grid-4, .grid-2, [class*="grid-2"] {
+    grid-template-columns:1fr 1fr !important; gap:1rem !important;
+  }
+  h1 { font-size:clamp(1.6rem,5vw,2.4rem) !important; line-height:1.15 !important; }
+  h2 { font-size:clamp(1.3rem,4vw,1.9rem) !important; line-height:1.2 !important; }
+  h3 { font-size:1rem !important; }
+  p, .lead { font-size:.95rem !important; }
+  section { padding-top:2.5rem !important; padding-bottom:2.5rem !important; }
+  .auth-card, [class*="auth-card"] { max-width:100% !important; margin:2rem 1rem !important; padding:1.5rem !important; }
+}
+
+/* ── PHONE (≤480px): everything stacks single column, type shrinks more ── */
+@media(max-width:480px) {
+  .container, [class*="container"] { padding-left:.85rem !important; padding-right:.85rem !important; }
+  /* Header: stack logo + nav vertically, smaller logo, hamburger pattern */
+  header > div, header > nav, .nav > .inner, [class*="header"] > div {
+    flex-wrap:wrap !important; gap:.5rem !important; padding-top:.5rem !important; padding-bottom:.5rem !important;
+    height:auto !important; min-height:56px !important;
+  }
+  header nav, header .links, [class*="header"] nav, [class*="nav-links"] {
+    display:flex !important; flex-wrap:wrap !important; gap:.25rem !important; width:100%; justify-content:center;
+  }
+  header nav a, header .links a, [class*="nav-links"] a {
+    padding:.35rem .65rem !important; font-size:.82rem !important;
+  }
+  header .auth, [class*="auth-buttons"], [class*="header-auth"] {
+    margin-left:0 !important; gap:.3rem !important;
+  }
+  header .auth a, [class*="auth-buttons"] a {
+    padding:.4rem .75rem !important; font-size:.8rem !important;
+  }
+  .logo { font-size:.95rem !important; }
+  .cart-icon { padding:6px !important; font-size:18px !important; }
+  /* Hero: stack and shrink */
+  .hero, [class*="hero-grid"] { gap:1rem !important; padding-top:1.5rem !important; }
+  h1 { font-size:clamp(1.4rem,7vw,1.9rem) !important; }
+  h2 { font-size:clamp(1.15rem,5vw,1.5rem) !important; }
+  /* All grids collapse to single column */
+  [class*="grid-3"], [class*="grid-4"], .grid-3, .grid-4, .grid-2, [class*="grid-2"],
+  .product-grid, [class*="product-grid"] {
+    grid-template-columns:1fr !important; gap:1rem !important;
+  }
+  /* Buttons: full-width-ish, touch-friendly */
+  .btn-primary, .btn-ghost, button[type="submit"], .ctas a, .ctas button {
+    width:auto !important; min-height:44px !important; padding:.75rem 1.25rem !important; font-size:.9rem !important;
+  }
+  .ctas { flex-direction:column !important; gap:.6rem !important; width:100%; }
+  .ctas > * { width:100% !important; text-align:center; }
+  /* Product/feature cards tighter */
+  .product-card, .card, article {
+    padding:1rem !important;
+  }
+  .product-card img, .card img { aspect-ratio:1/1 !important; }
+  /* Footer: stack columns */
+  footer, [class*="footer"] {
+    text-align:center; padding-top:2rem !important; padding-bottom:1.5rem !important;
+  }
+  footer .foot-grid, footer [class*="foot-grid"], footer .columns {
+    grid-template-columns:1fr !important; gap:1.5rem !important;
+  }
+  footer .brand-block, footer [class*="brand-block"] {
+    margin:0 auto; max-width:280px;
+  }
+  /* Section padding shrinks more on phones */
+  section { padding-top:2rem !important; padding-bottom:2rem !important; }
+  /* Tables (if any) become scrollable */
+  table { display:block; overflow-x:auto; white-space:nowrap; }
+}
+
+/* ── Hard safety net: any element that's wider than viewport gets wrapped ── */
+@media(max-width:768px) {
+  body > * { max-width:100vw !important; }
+  pre, code { white-space:pre-wrap !important; word-break:break-word !important; }
+}
+</style>
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">
+        <div class="logo-spark">✨</div>
+        <span>Nebula</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-auth">
+        <a href="#contact" class="signin-link">Sign In</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.875rem;">Launch Mission</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span>⚡ THE NEXT-GEN DIGITAL AGENCY</span>
+          </div>
+          <h1 class="hero-title">Engineering Digital Products at Space Velocity</h1>
+          <p class="hero-desc">
+            Nebula Digital crafts cosmic brand identities, high-converting web applications, and immersive WebGL experiences for forward-thinking startups and industry visionaries.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Start Your Expedition 🚀</a>
+            <a href="#work" class="btn btn-secondary">Explore Our Work</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-avatars">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzk2MzczOTgxfDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Client Avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/a1/100/100'">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8Mnx8cGVyc29uJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzk2MzczOTgxfDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Client Avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/a2/100/100'">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8M3x8cGVyc29uJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzk2MzczOTgxfDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Client Avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/a3/100/100'">
+            </div>
+            <span>Trusted by 140+ tech leaders globally ★★★★★</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-card">
+            <div class="visual-header">
+              <div class="dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="visual-status">
+                <span class="pulse"></span> System Nominal • Orbiting v4.2
+              </div>
+            </div>
+            <div class="code-box">
+              <span class="code-line"><span class="code-hl">const</span> project = <span class="code-hl">new</span> NebulaMission({</span>
+              <span class="code-line">&nbsp;&nbsp;brand: <span class="code-cyan">'Cosmic Vision'</span>,</span>
+              <span class="code-line">&nbsp;&nbsp;performance: <span class="code-cyan">'99.9%'</span>,</span>
+              <span class="code-line">&nbsp;&nbsp;status: <span class="code-cyan">'READY_FOR_LAUNCH'</span></span>
+              <span class="code-line">});</span>
+              <span class="code-line">project.executeQuantumDesign();</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="tele-card">
+                <div class="tele-label">Conversion Rate</div>
+                <div class="tele-value">+340%</div>
+              </div>
+              <div class="tele-card">
+                <div class="tele-label">Render Speed</div>
+                <div class="tele-value">12ms</div>
+              </div>
+            </div>
+
+            <div class="floating-badge">
+              <span style="font-size: 24px;">🛸</span>
+              <div>
+                <div style="font-weight: 700; color: #fff; font-size: 0.9rem;">Orbital Deployment</div>
+                <div style="font-size: 0.75rem; color: var(--muted);">Zero Downtime Guarantee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section id="stats" class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">140+</div>
+          <div class="stat-label">Expeditions Launched</div>
+        </div>
+        <div>
+          <div class="stat-num">$450M+</div>
+          <div class="stat-label">Client Venture Funding Raised</div>
+        </div>
+        <div>
+          <div class="stat-num">99.8%</div>
+          <div class="stat-label">Mission Satisfaction Rate</div>
+        </div>
+        <div>
+          <div class="stat-num">16 Awards</div>
+          <div class="stat-label">International Design Honors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">OUR CAPABILITIES</div>
+        <h2>Full-Spectrum Engineering for Cosmic Brands</h2>
+        <p>We blend cutting-edge technology with high-art design to craft digital systems that dominate markets.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-badge">🪐</div>
+          <h3>Brand Strategy & Visual Systems</h3>
+          <p>Comprehensive cosmic brand positioning, logo design, micro-animations, and visual guidelines built to outshine competitors.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-badge">🌌</div>
+          <h3>UI/UX & Web Design</h3>
+          <p>Conversion-focused web interfaces with intuitive user flows, bespoke interactive components, and pixel-perfect design systems.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-badge">🛸</div>
+          <h3>High-Performance Web App Dev</h3>
+          <p>Full-stack React, Next.js, and serverless web development engineered for maximum speed, security, and effortless scaling.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-badge">🛰️</div>
+          <h3>3D & WebGL Experiences</h3>
+          <p>Custom Three.js assets, canvas shaders, and interactive 3D product visualizers that captivate and convert website visitors.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-badge">☄️</div>
+          <h3>AI Integration & Workflows</h3>
+          <p>Embedding autonomous AI agents, smart search engines, and automated backend funnels into existing web infrastructures.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-badge">🚀</div>
+          <h3>Growth & Launch Optimization</h3>
+          <p>Data-driven conversion rate optimization, technical SEO audits, and speed optimizations pushing lighthouse scores to 100.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO SECTION -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FEATURED MISSIONS</div>
+        <h2>Selected Works Across the Universe</h2>
+        <p>Explore how we helped pioneering tech platforms establish authority and scale rapidly.</p>
+      </div>
+
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjB0ZWNobm9sb2d5fGVufDF8fHx8MTc5NjM3Mzk4Mnww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Vespera AI Interface" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/vespera/600/400'">
+            <span class="work-tag">AI Platform</span>
+          </div>
+          <div class="work-info">
+            <h3>Vespera AI Intelligence</h3>
+            <p>Complete web app redesign and brand positioning for an autonomous fintech decision engine.</p>
+            <div class="work-outcome">📈 +340% User Onboarding Conversion</div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwbmVvbnxlbnwxfHx8fDE3OTYzNzM5ODN8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Astraea Pay Web3 Platform" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/astraea/600/400'">
+            <span class="work-tag">Fintech / Web3</span>
+          </div>
+          <div class="work-info">
+            <h3>Astraea Pay Infrastructure</h3>
+            <p>Cross-border instant settlement web portal built with reactive WebGL UI animations.</p>
+            <div class="work-outcome">⚡ $1.2B Processed in 6 Months</div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1578998323870-83a9a3d609e5?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8d2F0Y2glMjBkYXJrfGVufDF8fHx8MTc5NjM3Mzk4NHww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Chronos Luxury Watch 3D Configurator" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/chronos/600/400'">
+            <span class="work-tag">3D Configurator</span>
+          </div>
+          <div class="work-info">
+            <h3>Chronos Timepieces 3D</h3>
+            <p>Real-time WebGL watch customization studio with photorealistic 3D light shaders.</p>
+            <div class="work-outcome">🎯 4.8x Higher Dwell Time</div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8ZGFzaGJvYXJkJTIwYWJzdHJhY3R8ZW58MXx8fHwxNzk2MzczOTg0fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Lumina Cloud Platform" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/lumina/600/400'">
+            <span class="work-tag">SaaS Dashboard</span>
+          </div>
+          <div class="work-info">
+            <h3>Lumina Data Pipeline</h3>
+            <p>Intuitive analytics dashboard design catering to enterprise cloud engineers and data leads.</p>
+            <div class="work-outcome">🏆 Best SaaS Interface Award 2024</div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8bWVkaWNhbCUyMHRlY2h8ZW58MXx8fHwxNzk2MzczOTg1fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Orion Health Portal" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/orion/600/400'">
+            <span class="work-tag">HealthTech</span>
+          </div>
+          <div class="work-info">
+            <h3>Orion BioHealth Telemedicine</h3>
+            <p>Patient-first mobile web portal and brand identity for AI-driven clinical diagnostic care.</p>
+            <div class="work-outcome">🌱 120,000+ Active Monthly Patients</div>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8dmlydHVhbCUyMGhlYWRzZXR8ZW58MXx8fHwxNzk2MzczOTg2fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Hyperion VR Web Studio" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/hyperion/600/400'">
+            <span class="work-tag">Spatial Web</span>
+          </div>
+          <div class="work-info">
+            <h3>Hyperion VR Web Gateway</h3>
+            <p>Interactive spatial web destination demonstrating zero-latency browser VR renderings.</p>
+            <div class="work-outcome">🚀 Featured on Awwwards & FWA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS SECTION -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">OUR METHODOLOGY</div>
+        <h2>Four Steps to Orbital Velocity</h2>
+        <p>A proven, structured path from concept alignment to global deployment.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="process-step">01</div>
+          <h3>Deep Space Discovery</h3>
+          <p>We analyze your target market, audience psychology, and tech landscape to map out a clear mission trajectory.</p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-step">02</div>
+          <h3>Stellar UI/UX Design</h3>
+          <p>Crafting high-fidelity mockups, interactive motion prototypes, and cohesive design token architecture.</p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-step">03</div>
+          <h3>Quantum Engineering</h3>
+          <p>Building clean, scalable production code backed by robust testing, accessibility compliance, and lightning speed.</p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-step">04</div>
+          <h3>Orbital Launch</h3>
+          <p>Deploying onto global edge networks, performing real-time analytics monitoring, and driving continuous growth optimization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <div class="eyebrow">ABOUT NEBULA DIGITAL</div>
+          <h2>We Are Designers & Engineers from the Future</h2>
+          <p>
+            Founded in 2021 by veterans of silicon valley studios and game development houses, Nebula Digital was built to eliminate boring corporate templates.
+          </p>
+          <div class="about-highlights">
+            <div class="about-item">
+              <div class="about-item-icon">✓</div>
+              <div>
+                <strong style="color:#fff;">Zero Compromise Quality:</strong> Every pixel and line of code is meticulously reviewed for peak craft standards.
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-icon">✓</div>
+              <div>
+                <strong style="color:#fff;">Agile & Transparent:</strong> Weekly async demo builds and open Slack channel communications with core engineers.
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-icon">✓</div>
+              <div>
+                <strong style="color:#fff;">Built for Conversion:</strong> Stunning aesthetics paired with rigorous user behavior testing to guarantee ROI.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: rgba(7, 9, 20, 0.6); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border);">
+          <h3 style="color: #fff; margin-bottom: 1rem;">Core Command Team</h3>
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem;">Our multi-disciplinary team combines digital strategists, 3D artists, and senior full-stack architects.</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div style="background: var(--surface); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-weight: 700; color: #fff;">Elena Vance</div>
+              <div style="font-size: 0.75rem; color: var(--cyan);">Head of Design</div>
+            </div>
+            <div style="background: var(--surface); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-weight: 700; color: #fff;">Kaelen Voss</div>
+              <div style="font-size: 0.75rem; color: var(--cyan);">Lead WebGL Architect</div>
+            </div>
+            <div style="background: var(--surface); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-weight: 700; color: #fff;">Marcus Thorne</div>
+              <div style="font-size: 0.75rem; color: var(--cyan);">VP Product Strategy</div>
+            </div>
+            <div style="background: var(--surface); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-weight: 700; color: #fff;">Dr. Aris Thorne</div>
+              <div style="font-size: 0.75rem; color: var(--cyan);">AI Integration Lead</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">COMMAND TRANSMISSIONS</div>
+        <h2>What Our Mission Partners Say</h2>
+        <p>Direct feedback from the leaders who trusted us with their core digital platforms.</p>
+      </div>
+
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p class="testi-quote">"Nebula Digital completely elevated our brand from standard SaaS to an industry lighthouse. Our series-B conversion funnel jumped by 340% within weeks of launch."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1573496527892-904f897eb744?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8d29tYW4lMjBmb3VuZGVyfGVufDF8fHx8MTc5NjM3Mzk4N3ww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Sarah Lin" class="testi-avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sarah/100/100'">
+            <div>
+              <div class="testi-name">Sarah Lin</div>
+              <div class="testi-role">CEO & Founder, Vespera AI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <p class="testi-quote">"The 3D WebGL configurator they engineered for us blew our customers away. The craft quality is unlike any traditional design agency out there."</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8bWFuJTIwZXhlY3V0aXZlfGVufDF8fHx8MTc5NjM3Mzk4OHww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="David Sterling" class="testi-avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/david/100/100'">
+            <div>
+              <div class="testi-name">David Sterling</div>
+              <div class="testi-role">Chief Product Officer, Chronos</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <p class="testi-quote">"Speed, communication, and visual artistry. Working with Nebula was seamless from wireframes to high-traffic deployment. Highly recommended!"</p>
+          <div class="testi-author">
+            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixid=M3wxMTQyMzk4fDB8MXxzZWFyY2h8MXx8d29tYW4lMjB0ZWNofGVufDF8fHx8MTc5NjM3Mzk4OHww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&q=80" alt="Amina Rahal" class="testi-avatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/amina/100/100'">
+            <div>
+              <div class="testi-name">Amina Rahal</div>
+              <div class="testi-role">VP Marketing, Astraea Pay</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="container">
+    <div class="cta-band">
+      <div class="cta-content">
+        <h2>Ready to Launch Your Next Digital Mission?</h2>
+        <p>Let’s build a digital product that outshines competitors and propels your business past orbital velocity.</p>
+        <a href="#contact" class="btn btn-cta">Schedule Your Mission Briefing 🚀</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">INITIATE TRANSMISSION</div>
+          <h3>Let’s Build Something Cosmic Together</h3>
+          <p>Tell us about your upcoming platform, brand rebrand, or product engineering needs. We respond to all inquiries within 12 hours.</p>
+
+          <div class="contact-details">
+            <div class="contact-card-item">
+              <div class="contact-icon">📧</div>
+              <div>
+                <div style="font-size: 0.8rem; color: var(--muted);">Direct Email</div>
+                <div style="color: #fff; font-weight: 600;">missions@nebuladigital.io</div>
+              </div>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div style="font-size: 0.8rem; color: var(--muted);">Orbital HQ</div>
+                <div style="color: #fff; font-weight: 600;">San Francisco, CA & Remote Global</div>
+              </div>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon">⚡</div>
+              <div>
+                <div style="font-size: 0.8rem; color: var(--muted);">Guaranteed Turnaround</div>
+                <div style="color: #fff; font-weight: 600;">Full Proposal & Scope in 48 Hours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" action="#">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" placeholder="e.g. Alex Mercer" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" class="form-control" placeholder="alex@company.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Mission Objective</label>
+            <select id="service" class="form-control">
+              <option value="web-design">UI/UX & Web Application</option>
+              <option value="brand">Brand Strategy & Identity System</option>
+              <option value="3d-webgl">3D WebGL Experience</option>
+              <option value="ai-integration">AI Workflow Integration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details & Timeline</label>
+            <textarea id="message" class="form-control" placeholder="Tell us about your goals, budget range, and desired launch date..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 1rem;">Transmit Message 🛰️</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#hero" class="logo">
+            <div class="logo-spark">✨</div>
+            <span>Nebula</span>
+          </a>
+          <p>Next-generation digital design & engineering studio crafting high-impact platforms for visionaries worldwide.</p>
+        </div>
+
+        <div class="foot-col">
+          <h4>Capabilities</h4>
+          <ul>
+            <li><a href="#services">Brand Strategy</a></li>
+            <li><a href="#services">UI/UX Architecture</a></li>
+            <li><a href="#services">3D & WebGL Systems</a></li>
+            <li><a href="#services">Full-Stack Dev</a></li>
+            <li><a href="#services">AI Automation</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Nebula</a></li>
+            <li><a href="#work">Featured Work</a></li>
+            <li><a href="#process">Our Methodology</a></li>
+            <li><a href="#testimonials">Client Transmission</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter / X ↗</a></li>
+            <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <div>© 2025 Nebula Digital Inc. All rights reserved across all solar systems.</div>
+        <div>Designed with cosmic precision.</div>
+      </div>
+    </div>
+  </footer>
+
+<script id="__mintsite_link_interceptor__">(function(){if(window.__mintsiteLinkInterceptor)return;window.__mintsiteLinkInterceptor=true;function showPage(name){  var pages=document.querySelectorAll('[data-page]');  if(pages.length<2)return false;  var found=false;  for(var i=0;i<pages.length;i++){    var n=(pages[i].getAttribute('data-page')||'').toLowerCase();    if(n===name){pages[i].hidden=false;pages[i].style.display='';found=true}    else pages[i].hidden=true;  }  if(found)window.scrollTo({top:0,behavior:'smooth'});  return found;}document.addEventListener('click',function(e){  var a=e.target.closest&&e.target.closest('a');  if(!a)return;  var href=(a.getAttribute('href')||'').trim();  if(href.charAt(0)==='#'&&href.length>1){    e.preventDefault();    var id=href.slice(1).toLowerCase();    if(showPage(id))return;    var el=document.getElementById(id);    if(el){el.scrollIntoView({behavior:'smooth',block:'start'})}  } else if(href&&href!=='#'&&href.indexOf('javascript:')!==0){    e.preventDefault();    try{window.open(href,'_blank','noopener,noreferrer')}catch(_){}  }},true);})();</script>
+</body>
+</html>
